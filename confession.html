@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Little Confession...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(120deg, #f5a9b8 0%, #f7cac9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      padding: 32px 40px;
+      max-width: 350px;
+      text-align: center;
+    }
+    .heart {
+      font-size: 48px;
+      color: #ff5a5f;
+      animation: heartbeat 1s infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.8em;
+      color: #d72660;
+    }
+    p {
+      font-size: 1.14em;
+      color: #333;
+      margin-bottom: 16px;
+    }
+    .btn {
+      background: #d72660;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 16px;
+    }
+    .btn:hover {
+      background: #ff5a5f;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 0.93em;
+      color: #888;
+    }
+    .hidden {
+      display: none;
+    }
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #d72660;
+      border-radius: 8px;
+      font-size: 1.1em;
+      margin-bottom: 16px;
+      width: 80%;
+      box-sizing: border-box;
+    }
+    label {
+      font-size: 1.1em;
+      color: #d72660;
+      margin-bottom: 8px;
+      display: block;
+    }
+    #typedMessage {
+      min-height: 120px;
+      font-size: 1.14em;
+      color: #333;
+      margin-bottom: 16px;
+      white-space: pre-line;
+      text-align: center;
+    }
+    .blinker {
+      display: inline-block;
+      width: 10px;
+      animation: blink 1s steps(2, start) infinite;
+      color: #d72660;
+      font-weight: bold;
+    }
+    @keyframes blink {
+      to {
+        visibility: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="inputSection">
+      <div class="heart">❤️</div>
+      <h2>Enter your name</h2>
+      <label for="crushName"></label>
+      <input type="text" id="crushName" placeholder="Type your name here...">
+      <br>
+      <button class="btn" onclick="showConfession()">Continue</button>
+    </div>
+    <div id="confessionSection" class="hidden">
+      <div class="heart">❤️</div>
+      <h2 id="personalHeader"></h2>
+      <div id="typedMessage"></div>
+      <button id="smileBtn" class="btn hidden" onclick="alert('You’re special to me! 😊')">Send a smile back</button>
+      <div class="footer">From someone who admires you 💌</div>
+    </div>
+  </div>
+  <script>
+    function showConfession() {
+      var nameInput = document.getElementById('crushName');
+      var name = nameInput.value.trim();
+      if (name === "") {
+        nameInput.style.borderColor = "#ff5a5f";
+        nameInput.placeholder = "Please enter your name!";
+        nameInput.focus();
+        return;
+      }
+      document.getElementById('inputSection').classList.add('hidden');
+      document.getElementById('confessionSection').classList.remove('hidden');
+      document.getElementById('personalHeader').textContent = "Hey " + name + ", I have something to tell you!";
+      typeConfession(name);
+    }
+
+    function typeConfession(name) {
+      var message = `I've been meaning to say this for a while, and ngayon lang ako nagkaroon ng lakas ng loob.\n\n${name},\nI think you're amazing and I'd love to get to know you better.`;
+      var typedMessage = document.getElementById('typedMessage');
+      var smileBtn = document.getElementById('smileBtn');
+      typedMessage.innerHTML = '';
+      smileBtn.classList.add('hidden');
+
+      let i = 0;
+      let interval = setInterval(() => {
+        typedMessage.innerHTML = message.substring(0, i) + '<span class="blinker">|</span>';
+        i++;
+        if (i > message.length) {
+          clearInterval(interval);
+          typedMessage.innerHTML = message;
+          smileBtn.classList.remove('hidden');
+        }
+      }, 35); // Typing speed in milliseconds
+    }
+  </script>
+</body>
+</html>
